@@ -1,0 +1,43 @@
+
+<canvas id="c" style="display:block;width:100%;background:#000;border-radius:12px;position:relative;"></canvas>
+<div style="position:absolute;top:0;left:0;width:100%;pointer-events:none;">
+  <div style="padding:28px 0 0;text-align:center;">
+    <span style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:32px;font-weight:700;color:#fff;letter-spacing:4px;">DASHERS</span>
+  </div>
+  <div style="margin-top:10px;height:1.5px;background:rgba(255,255,255,0.7);width:100%;"></div>
+</div>
+<button onclick="void(0)" style="position:absolute;top:50%;left:24px;transform:translateY(-50%);font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:700;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,0.7);border-radius:8px;padding:8px 20px;cursor:pointer;letter-spacing:1px;pointer-events:auto;">Product</button>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const W = canvas.offsetWidth || 680;
+const H = 420;
+canvas.width = W;
+canvas.height = H;
+canvas.style.height = H + 'px';
+
+const NUM = 180;
+const stars = Array.from({length: NUM}, () => ({
+  x: Math.random() * W,
+  y: Math.random() * H,
+  r: Math.random() * 1.6 + 0.3,
+  speed: Math.random() * 1.2 + 0.3,
+  opacity: Math.random() * 0.7 + 0.3
+}));
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, W, H);
+  for (const s of stars) {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${s.opacity})`;
+    ctx.fill();
+    s.y += s.speed;
+    if (s.y > H + 2) { s.y = -2; s.x = Math.random() * W; s.opacity = Math.random() * 0.7 + 0.3; }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
